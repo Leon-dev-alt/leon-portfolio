@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leon — Software Engineering Student &amp; Future Full-Stack Developer</title>
+  <meta name="description" content="Leon studies Software Engineering at Asia Pacific University in Malaysia. He loves teaching junior students and building AI automation.">
+  <style>
+    /* Simple CSS on purpose — easy to read and change. */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; color: #1f2937; background: #f8fafc; }
+    header { background: #0f172a; color: #fff; padding: 3rem 1.25rem; text-align: center; }
+    header h1 { font-size: 2.25rem; }
+    header p { color: #cbd5e1; max-width: 560px; margin: 0.5rem auto 0; }
+    main { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    section { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; }
+    h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    ul { padding-left: 1.25rem; }
+    .tag { display: inline-block; background: #e0e7ff; color: #3730a3; border-radius: 999px; padding: 0.15rem 0.75rem; font-size: 0.85rem; margin: 0.25rem 0.25rem 0 0; }
+    button { background: #4f46e5; color: #fff; border: none; border-radius: 8px; padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; }
+    button:hover { background: #4338ca; }
+    input[type="text"] { padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; width: 100%; max-width: 320px; }
+    form { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    #todo-list li { margin: 0.35rem 0; }
+    #todo-list button { background: #e2e8f0; color: #1f2937; padding: 0.15rem 0.6rem; font-size: 0.85rem; margin-left: 0.5rem; }
+    .note { color: #64748b; font-size: 0.9rem; }
+    footer { text-align: center; color: #64748b; padding-bottom: 2rem; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Hi, I'm Leon 👋</h1>
+    <p>Software Engineering student at Asia Pacific University, Malaysia.
+       I love teaching junior students and building AI automation —
+       and I'm learning to become a full-stack developer.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>About me</h2>
+      <p>I'm 21, studying Software Engineering at APU in Malaysia.
+         My goal: become a full-stack developer and start freelancing
+         within six months.</p>
+      <span class="tag">JavaScript</span>
+      <span class="tag">React</span>
+      <span class="tag">Node.js</span>
+      <span class="tag">AI Automation</span>
+      <span class="tag">Teaching</span>
+    </section>
+
+    <section>
+      <h2>What I do</h2>
+      <ul>
+        <li>🎓 Study Software Engineering at APU</li>
+        <li>🧑‍🏫 Teach junior students — explaining things helps me learn too</li>
+        <li>🤖 Build AI automation to save time on boring, repeated work</li>
+        <li>🎬 Run <strong>Calm Mind</strong>, a YouTube channel of calm Buddha stories for listeners</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <ul>
+        <li><strong>AI Career Advisor</strong> — an idea to help Myanmar students choose study and career paths.</li>
+        <li><strong>Putra Guide</strong> — a chatbot idea to help UPM students find campus information.</li>
+        <li><strong>C# shop systems</strong> — Flower Shop and Handmade Shop desktop systems built for coursework.</li>
+        <li><strong>GED learning materials</strong> — quizzes and beginner-friendly guides for the 30+ GED students I teach.</li>
+        <li><strong>Calm Mind</strong> — calm Buddha stories on YouTube, made as short videos with narration and meditation music.</li>
+      </ul>
+      <p class="note">Want to work with me? Tell me about your project — small jobs are welcome while I build my portfolio.</p>
+    </section>
+
+    <!--
+      WEEK 1 JAVASCRIPT PRACTICE — all three tasks live here:
+      1. a to-do list, 2. a button that changes text, 3. a form that saves a note.
+      The code is in the <script> at the bottom of this file.
+    -->
+    <section>
+      <h2>Try my JavaScript practice</h2>
+      <p class="note">These three small tools are my Week 1 practice — and they really work.</p>
+
+      <h3 style="margin-top:1rem;">1. A button that changes text</h3>
+      <p id="hello-text">Click the button to change this text.</p>
+      <button id="hello-button" type="button">Say hello</button>
+
+      <h3 style="margin-top:1.5rem;">2. My to-do list</h3>
+      <form id="todo-form">
+        <input id="todo-input" type="text" placeholder="Add something to do..." required>
+        <button type="submit">Add</button>
+      </form>
+      <ul id="todo-list"></ul>
+
+      <h3 style="margin-top:1.5rem;">3. A note that saves itself</h3>
+      <form id="note-form">
+        <input id="note-input" type="text" placeholder="Write a note..." required>
+        <button type="submit">Save note</button>
+      </form>
+      <p id="saved-note" class="note">No note saved yet.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>Want to work with me, or see my code?</p>
+      <p class="note">GitHub: <a href="https://github.com/Leon-dev-alt">github.com/Leon-dev-alt</a> &nbsp;·&nbsp; Email: <a href="mailto:heyleon.dev@gmail.com">heyleon.dev@gmail.com</a></p>
+    </section>
+  </main>
+
+  <footer>Built by Leon — Week 1 of my six-month full-stack journey.</footer>
+
+  <script>
+    // 1. Button that changes text
+    const helloText = document.getElementById("hello-text");
+    const helloButton = document.getElementById("hello-button");
+    helloButton.addEventListener("click", () => {
+      helloText.textContent = "Hello! Thanks for visiting my page. 😊";
+    });
+
+    // 2. To-do list: add an item, click "Done" to remove it
+    const todoForm = document.getElementById("todo-form");
+    const todoInput = document.getElementById("todo-input");
+    const todoList = document.getElementById("todo-list");
+    todoForm.addEventListener("submit", (event) => {
+      event.preventDefault(); // stop the page from reloading
+      const item = document.createElement("li");
+      item.textContent = todoInput.value;
+      const doneButton = document.createElement("button");
+      doneButton.type = "button";
+      doneButton.textContent = "Done";
+      doneButton.addEventListener("click", () => item.remove());
+      item.appendChild(doneButton);
+      todoList.appendChild(item);
+      todoInput.value = ""; // clear the box, ready for the next item
+      todoInput.focus();
+    });
+
+    // 3. Form that saves a note in the browser (localStorage),
+    //    so the note is still there after a refresh
+    const noteForm = document.getElementById("note-form");
+    const noteInput = document.getElementById("note-input");
+    const savedNote = document.getElementById("saved-note");
+    const oldNote = localStorage.getItem("leon-note");
+    if (oldNote) {
+      savedNote.textContent = "Saved note: " + oldNote;
+    }
+    noteForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      localStorage.setItem("leon-note", noteInput.value);
+      savedNote.textContent = "Saved note: " + noteInput.value;
+      noteInput.value = "";
+    });
+  </script>
+</body>
+</html>
