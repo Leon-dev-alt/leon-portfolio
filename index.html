@@ -70,6 +70,20 @@ input[type=text]{padding:.55rem .7rem;border:1px solid var(--line);border-radius
 form{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
 #todo-list button{background:#1e293b;padding:.15rem .6rem;font-size:.85rem;margin-left:.5rem}
 .note{color:var(--muted);font-size:.92rem}
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem}
+.demo-card{background:#0b1220;border:1px solid var(--line);border-radius:16px;padding:1.2rem}
+.demo-card h3{margin-top:0}
+.goal-preview{display:flex;align-items:center;gap:.9rem;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.9rem;margin:.8rem 0}
+.goal-icon{font-size:2.2rem;line-height:1}
+.bar{height:8px;background:#1e293b;border-radius:999px;overflow:hidden;margin-top:.45rem}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#0284c7,#38bdf8);border-radius:999px;transition:width .3s}
+.emoji-row,.choice-row{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}
+.emoji-row button,.choice-row button{background:#1e293b;font-size:1.15rem;padding:.35rem .6rem}
+.choice-row button{font-size:.9rem}
+.emoji-row button.sel,.choice-row button.sel{background:#0284c7;outline:2px solid #38bdf8}
+input[type=range]{width:100%;accent-color:#38bdf8}
+.quiz-q{font-weight:700;margin:.6rem 0}
+
 .contact{background:linear-gradient(135deg,#0c2a44,#1e1b4b);border:1px solid var(--line);border-radius:22px;padding:2.6rem;text-align:center}
 .contact p{color:#cbd5e1;max-width:520px;margin:.6rem auto 1.6rem}
 footer{border-top:1px solid var(--line);padding:1.8rem 0;color:var(--muted);font-size:.92rem}
@@ -156,18 +170,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <section style="padding-top:0"><div class="wrap reveal">
   <h2>Interactive demo</h2>
-  <p class="sub">Three small JavaScript tools from my Week 1 practice — they really work.</p>
-  <div class="demo">
-    <h3>1. A button that changes text</h3>
-    <p id="hello-text" class="note">Click the button to change this text.</p>
-    <p style="margin-top:.5rem"><button id="hello-button" type="button">Say hello</button></p>
-    <h3>2. To-do list</h3>
-    <form id="todo-form"><input id="todo-input" type="text" placeholder="Add something to do..." required><button type="submit">Add</button></form>
-    <ul id="todo-list"></ul>
-    <h3>3. A note that saves itself</h3>
-    <form id="note-form"><input id="note-input" type="text" placeholder="Write a note..." required><button type="submit">Save note</button></form>
-    <p id="saved-note" class="note">No note saved yet.</p>
-  </div>
+  <p class="sub">Try my work, don't just read about it — three mini versions of my real projects, built with JavaScript.</p>
+  <div class="demo"><div class="demo-grid">
+    <div class="demo-card">
+      <h3>🏦 Goal Icon Studio</h3>
+      <p class="note">Mini version of my CommBank project. Pick an icon, set your goal — it saves in your browser, even after refresh.</p>
+      <div class="goal-preview"><div class="goal-icon" id="goal-icon">🎯</div><div style="flex:1"><b id="goal-name-out">My Goal</b><div class="note" id="goal-amt-out">RM 500 saved of RM 1,000</div><div class="bar"><i id="goal-bar" style="width:50%"></i></div></div></div>
+      <input type="text" id="goal-name" placeholder="Goal name, e.g. New Laptop" maxlength="28">
+      <div class="emoji-row" id="emoji-row"></div>
+      <label class="note">Saved: <b id="saved-out">RM 500</b> / RM 1,000</label>
+      <input type="range" id="goal-range" min="0" max="1000" step="50" value="500">
+    </div>
+    <div class="demo-card">
+      <h3>📚 GED Mini Quiz</h3>
+      <p class="note">I teach 30+ GED students. Try 3 Social Studies questions from my test series.</p>
+      <p class="quiz-q" id="quiz-q"></p>
+      <div class="choice-row" id="quiz-choices" style="flex-direction:column;align-items:stretch"></div>
+      <p class="note" id="quiz-feedback">Question 1 of 3</p>
+      <button type="button" id="quiz-restart" style="display:none">Play again</button>
+    </div>
+    <div class="demo-card">
+      <h3>🤖 Career Path Finder</h3>
+      <p class="note">Mini version of my AI Career Advisor for Myanmar students. What do you enjoy most?</p>
+      <div class="choice-row" id="career-choices"></div>
+      <p id="career-out" class="note">Pick one above and I will suggest a path + first step.</p>
+    </div>
+  </div></div>
 </div></section>
 
 <section id="contact" style="padding-top:0"><div class="wrap reveal">
@@ -199,19 +227,58 @@ const el=document.getElementById("role");let ri=0,ci=0,del=false;
 // Scroll reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(x=>io.observe(x));
-// Demo tools
-document.getElementById("hello-button").addEventListener("click",()=>{
- document.getElementById("hello-text").textContent="Hello! Thanks for visiting my portfolio."});
-const tf=document.getElementById("todo-form"),ti=document.getElementById("todo-input"),tl=document.getElementById("todo-list");
-tf.addEventListener("submit",e=>{e.preventDefault();
- const item=document.createElement("li");item.textContent=ti.value;
- const done=document.createElement("button");done.type="button";done.textContent="Done";
- done.addEventListener("click",()=>item.remove());item.appendChild(done);
- tl.appendChild(item);ti.value="";ti.focus()});
-const nf=document.getElementById("note-form"),ni=document.getElementById("note-input"),sn=document.getElementById("saved-note");
-const old=localStorage.getItem("leon-note");if(old)sn.textContent="Saved note: "+old;
-nf.addEventListener("submit",e=>{e.preventDefault();
- localStorage.setItem("leon-note",ni.value);sn.textContent="Saved note: "+ni.value;ni.value=""});
+// --- Unique interactive demos ---
+// 1) Goal Icon Studio (persists with localStorage, like the CommBank PUT)
+const emojis=["🎯","🏠","💻","✈️","🎓","🚗","📱","❤️"];
+const gIcon=document.getElementById("goal-icon"),gName=document.getElementById("goal-name"),
+gNameOut=document.getElementById("goal-name-out"),gRange=document.getElementById("goal-range"),
+gBar=document.getElementById("goal-bar"),gAmt=document.getElementById("goal-amt-out"),savedOut=document.getElementById("saved-out");
+let goal=JSON.parse(localStorage.getItem("leon-goal")||'{"icon":"🎯","name":"My Goal","saved":500}');
+const row=document.getElementById("emoji-row");
+emojis.forEach(e=>{const b=document.createElement("button");b.type="button";b.textContent=e;
+ b.addEventListener("click",()=>{goal.icon=e;renderGoal()});row.appendChild(b)});
+function renderGoal(){gIcon.textContent=goal.icon;gNameOut.textContent=goal.name||"My Goal";
+ gRange.value=goal.saved;gBar.style.width=(goal.saved/10)+"%";
+ gAmt.textContent="RM "+goal.saved.toLocaleString()+" saved of RM 1,000";
+ savedOut.textContent="RM "+goal.saved.toLocaleString();
+ [...row.children].forEach(b=>b.classList.toggle("sel",b.textContent===goal.icon));
+ localStorage.setItem("leon-goal",JSON.stringify(goal))}
+gName.addEventListener("input",()=>{goal.name=gName.value;renderGoal()});
+gRange.addEventListener("input",()=>{goal.saved=+gRange.value;renderGoal()});
+gName.value=goal.name==="My Goal"?"":goal.name;renderGoal();
+// 2) GED Mini Quiz
+const quiz=[
+ {q:"Which branch of the U.S. government makes laws?",c:["Executive","Legislative (Congress)","Judicial"],a:1,why:"Congress — the Senate and House — makes federal laws."},
+ {q:"If demand for a product rises and supply stays the same, price usually…",c:["Falls","Stays exactly the same","Rises"],a:2,why:"More buyers competing for the same supply pushes price up."},
+ {q:"Which is a responsibility of U.S. citizens?",c:["Serving on a jury when called","Owning a house","Joining a political party"],a:0,why:"Jury service is a civic responsibility; the others are choices."}];
+let qi=0,score=0;
+const qEl=document.getElementById("quiz-q"),qc=document.getElementById("quiz-choices"),
+qf=document.getElementById("quiz-feedback"),qr=document.getElementById("quiz-restart");
+function showQ(){const item=quiz[qi];qEl.textContent=(qi+1)+". "+item.q;qc.innerHTML="";
+ item.c.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.textContent=c;
+  b.addEventListener("click",()=>{const ok=i===item.a;if(ok)score++;
+   qf.textContent=(ok?"✅ Correct! ":"❌ Not quite. ")+item.why;
+   [...qc.children].forEach((x,j)=>{x.disabled=true;if(j===item.a)x.classList.add("sel")});
+   setTimeout(()=>{qi++;qi<quiz.length?showQ():finish()},1600)});
+  qc.appendChild(b)});
+ qf.textContent="Question "+(qi+1)+" of 3 · Score: "+score}
+function finish(){qEl.textContent="🎉 You scored "+score+" / 3";
+ qf.textContent=score===3?"Perfect — ready for my Medium test!":score===2?"Great job — almost there!":"Good start — my Easy test is perfect practice.";
+ qc.innerHTML="";qr.style.display="inline-block"}
+qr.addEventListener("click",()=>{qi=0;score=0;qr.style.display="none";showQ()});
+showQ();
+// 3) Career Path Finder
+const paths={
+ "Building apps":"💻 <b>Software Engineering</b> — start with HTML, CSS & JavaScript, build one small project every week.",
+ "Helping people learn":"📚 <b>Teaching + EdTech</b> — teach one topic online, make quizzes and guides, grow your students.",
+ "Design & colours":"🎨 <b>UI/UX Design</b> — learn Figma, redesign one app screen every week for your portfolio.",
+ "Data & logic":"📊 <b>Data / AI</b> — learn Python, then statistics and machine-learning basics with real datasets.",
+ "Business & marketing":"📈 <b>Digital Marketing</b> — run one small social-media page and learn what content people love."};
+const cc=document.getElementById("career-choices"),co=document.getElementById("career-out");
+Object.keys(paths).forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=k;
+ b.addEventListener("click",()=>{[...cc.children].forEach(x=>x.classList.toggle("sel",x===b));
+  co.innerHTML=paths[k]+"<br><br>Want a personal plan? Email me below 👇"});
+ cc.appendChild(b)});
 </script>
 </body>
 </html>
